@@ -2,14 +2,14 @@
 
 Página de presentación de [Bitácora](https://github.com/mauriciomartinez0/bitacora), la app personal de agenda, hábitos, cartas y gastos.
 
-Sitio estático en **Astro 5**, con CSS propio (paneles de vidrio, un solo acento, modo claro y oscuro según el sistema). Se publica en GitHub Pages con `.github/workflows/deploy.yml`.
+Sitio estático en **Astro 5**, con CSS propio (paneles de vidrio, un solo acento, modo claro y oscuro según el sistema). Se publica en Vercel (preset Astro, sin configuración extra). El dominio va en `site` de `astro.config.mjs`.
 
 ## Comandos
 
 | Comando | Qué hace |
 |---|---|
 | `npm install` | Instala las dependencias |
-| `npm run dev` | Servidor local en `http://localhost:4321/bitacora-web` |
+| `npm run dev` | Servidor local en `http://localhost:4321` |
 | `npm run build` | Compila el sitio en `dist/` |
 | `npm run preview` | Sirve la compilación localmente |
 | `npm run check` | Revisa tipos y plantillas |
