@@ -1,0 +1,156 @@
+---
+const puntos = [
+  'Tus pagos y vencimientos se vuelven tareas con fecha y monto.',
+  'Se marcan solas cuando Pulso detecta que ya pagaste.',
+  'La vista del día te dice cuánto puedes gastar hoy.',
+  'Tus metas de ahorro aparecen como hábitos.',
+];
+
+const reglas = [
+  'Bitácora solo lee: nunca crea movimientos de dinero.',
+  'Nunca recibe el texto de los mensajes de tu banco.',
+];
+---
+
+<section class="section" id="pulso">
+  <div class="container">
+    <div class="panel glass reveal">
+      <div class="copy">
+        <span class="eyebrow">Próximamente · con Pulso</span>
+        <h2 class="section-title">Tu dinero también cabe en tu día.</h2>
+        <p class="section-lead">
+          Bitácora se conectará con <a href="https://github.com/mauriciomartinez0/pulso">Pulso</a>,
+          la app de finanzas personales, para que tus cuentas por pagar aparezcan donde ya organizas
+          lo demás.
+        </p>
+        <ul class="list">
+          {puntos.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+
+      <div class="side">
+        <div class="widget glass">
+          <p class="w-label">Hoy puedes gastar</p>
+          <p class="w-amount">$ 48.000</p>
+          <div class="bar"><span /></div>
+          <p class="w-note">Quedan 9 días para el próximo ingreso</p>
+        </div>
+
+        <div class="rules">
+          <p class="rules-title">Reglas que no cambian</p>
+          <ul>
+            {reglas.map((r) => <li>{r}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(32px, 5vw, 64px);
+    padding: clamp(28px, 5vw, 64px);
+    border-radius: 32px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .list {
+    display: grid;
+    gap: 12px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .list li {
+    position: relative;
+    padding-left: 26px;
+    color: var(--text-2);
+  }
+
+  .list li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.55em;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+  }
+
+  .side {
+    display: grid;
+    gap: 20px;
+    align-content: center;
+  }
+
+  .widget {
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .w-label {
+    font-size: var(--fs-small);
+    color: var(--text-3);
+  }
+
+  .w-amount {
+    margin-top: 4px;
+    font-size: 2.25rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bar {
+    height: 8px;
+    margin-top: 16px;
+    border-radius: var(--radius-full);
+    background: var(--line);
+    overflow: hidden;
+  }
+
+  .bar span {
+    display: block;
+    width: 62%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+  }
+
+  .w-note {
+    margin-top: 10px;
+    font-size: var(--fs-small);
+    color: var(--text-2);
+  }
+
+  .rules {
+    padding: 20px 24px;
+    border-radius: var(--radius);
+    border: 1px dashed var(--line);
+  }
+
+  .rules-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .rules ul {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding-left: 18px;
+    color: var(--text-2);
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 900px) {
+    .panel {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

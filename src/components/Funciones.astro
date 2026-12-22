@@ -1,0 +1,152 @@
+---
+// Íconos de línea fina, dibujados a mano (trazo 1.5).
+const icons: Record<string, string> = {
+  captura: '<path d="M12 5v14M5 12h14"/>',
+  dia: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
+  semana: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  habitos: '<path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.6 1 2.5 2 3 0-3 .5-5.5 1-8.5z"/>',
+  exportar: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/>',
+  offline: '<path d="M4 9.5a12 12 0 0 1 16 0M7 13a7.5 7.5 0 0 1 10 0M10.2 16.4a2.5 2.5 0 0 1 3.6 0"/><circle cx="12" cy="19.5" r=".6" fill="currentColor"/>',
+};
+
+const funciones = [
+  {
+    icon: 'captura',
+    titulo: 'Captura rápida',
+    texto: 'Vacía la cabeza en segundos. Ya decidirás después dónde va cada cosa.',
+    grande: true,
+  },
+  {
+    icon: 'dia',
+    titulo: 'Vista del día',
+    texto: 'Tus 3 prioridades y bloques de horario para saber qué toca ahora.',
+    grande: true,
+  },
+  {
+    icon: 'semana',
+    titulo: 'Semana',
+    texto: 'Mira cómo viene la semana de un vistazo y reparte la carga.',
+  },
+  {
+    icon: 'habitos',
+    titulo: 'Hábitos con racha',
+    texto: 'Marca una vez al día. La racha permite descansar.',
+  },
+  {
+    icon: 'offline',
+    titulo: 'Sin conexión',
+    texto: 'Todo se guarda en tu dispositivo desde el primer día.',
+  },
+  {
+    icon: 'exportar',
+    titulo: 'Tus datos son tuyos',
+    texto: 'Exporta e importa toda tu información cuando quieras.',
+  },
+];
+---
+
+<section class="section" id="funciones">
+  <div class="container">
+    <span class="eyebrow">Funciones</span>
+    <h2 class="section-title">Lo justo para ordenar el día.</h2>
+    <p class="section-lead">
+      La primera versión se enfoca en lo esencial: capturar, priorizar y ver tu semana, con
+      hábitos y cartas.
+    </p>
+
+    <ul class="bento">
+      {
+        funciones.map((f) => (
+          <li class:list={['tile', 'glass', 'reveal', { big: f.grande }]}>
+            <span class="icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <Fragment set:html={icons[f.icon]} />
+              </svg>
+            </span>
+            <h3>{f.titulo}</h3>
+            <p>{f.texto}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 48px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tile {
+    padding: 26px;
+    transition: transform 0.5s var(--spring), box-shadow 0.3s;
+  }
+
+  .tile.is-visible:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .big {
+    grid-column: span 2;
+    padding: 32px;
+  }
+
+  .big h3 {
+    font-size: 1.4rem;
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .tile h3 {
+    font-size: var(--fs-h3);
+    margin-bottom: 8px;
+  }
+
+  .tile p {
+    color: var(--text-2);
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 900px) {
+    .bento {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .bento {
+      grid-template-columns: 1fr;
+    }
+    .big {
+      grid-column: auto;
+    }
+  }
+</style>

@@ -1,0 +1,160 @@
+---
+const fases = [
+  {
+    nombre: 'MVP',
+    estado: 'En diseño',
+    actual: true,
+    items: [
+      'Captura rápida y 3 prioridades',
+      'Vista del día y de la semana',
+      'Hábitos con racha',
+      'Cartas',
+      'Exportar e importar datos',
+    ],
+  },
+  {
+    nombre: 'v1',
+    estado: 'Después',
+    items: [
+      'Cuenta y sincronización entre dispositivos',
+      'Vista del mes y metas con submetas',
+      'Revisión semanal guiada',
+      'Diario con estado de ánimo',
+      'Modo enfoque y recordatorios',
+    ],
+  },
+  {
+    nombre: 'v2',
+    estado: 'Más adelante',
+    items: ['Conexión con Pulso', 'Estadísticas', 'Widgets', 'Importar calendarios'],
+  },
+];
+
+const plataformas = ['Android', 'iPhone', 'Web'];
+---
+
+<section class="section" id="ruta">
+  <div class="container">
+    <span class="eyebrow">Hoja de ruta</span>
+    <h2 class="section-title">Paso a paso, sin apuro.</h2>
+    <p class="section-lead">
+      Bitácora está en diseño. Primero llega una versión que funciona sin conexión en Android, iPhone
+      y la web; después, la cuenta y la sincronización.
+    </p>
+
+    <ol class="fases">
+      {
+        fases.map((f) => (
+          <li class:list={['fase', 'glass', 'reveal', { actual: f.actual }]}>
+            <header>
+              <h3>{f.nombre}</h3>
+              <span class="estado">{f.estado}</span>
+            </header>
+            <ul>
+              {f.items.map((i) => <li>{i}</li>)}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="plataformas reveal">
+      <p>Disponible próximamente en</p>
+      <ul>
+        {plataformas.map((p) => <li class="glass">{p}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fases {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 48px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fase {
+    padding: 28px;
+  }
+
+  .fase.actual {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .fase header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  .estado {
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    background: var(--line);
+    color: var(--text-2);
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .actual .estado {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .fase ul {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-2);
+    font-size: 0.95rem;
+  }
+
+  .fase ul li {
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+
+  .plataformas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 56px;
+    color: var(--text-2);
+  }
+
+  .plataformas ul {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .plataformas li {
+    padding: 8px 18px;
+    border-radius: var(--radius-full);
+    color: var(--text);
+    font-weight: 500;
+    box-shadow: none;
+  }
+
+  @media (max-width: 900px) {
+    .fases {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,222 @@
+---
+const estados = ['Idea', 'Borrador', 'Lista', 'Entregada'];
+
+const cartas = [
+  {
+    para: 'Para Ana',
+    motivo: 'Gracias por este año',
+    estado: 'Borrador',
+    fecha: 'Cumpleaños · 14 de marzo',
+  },
+  {
+    para: 'Para mí, en 2028',
+    motivo: 'Lo que espero haber aprendido',
+    estado: 'Lista',
+    fecha: 'Se abre el 1 de enero de 2028',
+    futuro: true,
+  },
+  {
+    para: 'Para papá',
+    motivo: 'Lo que nunca le dije',
+    estado: 'Idea',
+    fecha: 'Sin fecha',
+  },
+];
+---
+
+<section class="section" id="cartas">
+  <div class="container grid">
+    <div class="stack" aria-hidden="true">
+      {
+        cartas.map((c, i) => (
+          <article class={`letter glass reveal l${i}`}>
+            <header>
+              <span class="to">{c.para}</span>
+              <span class={`state s-${c.estado.toLowerCase()}`}>{c.estado}</span>
+            </header>
+            <p class="motive">{c.motivo}</p>
+            <p class="when">
+              {c.futuro && (<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>)}
+              {c.fecha}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div>
+      <span class="eyebrow">Cartas</span>
+      <h2 class="section-title">Un lugar para las cartas que quieres escribir.</h2>
+      <p class="section-lead">
+        Guarda la idea apenas aparece, escribe el borrador con calma y entrégala a tiempo. Cada carta
+        tiene destinatario, motivo y borrador.
+      </p>
+
+      <ol class="flow" aria-label="Estados de una carta">
+        {estados.map((e) => <li>{e}</li>)}
+      </ol>
+
+      <ul class="details">
+        <li><strong>Fechas especiales.</strong> Ata una carta a un cumpleaños o un aniversario.</li>
+        <li><strong>Cartas a tu yo del futuro.</strong> Se abren solas en la fecha que elijas.</li>
+        <li><strong>Recordatorios suaves</strong> para escribirlas, sin presión.</li>
+        <li><strong>Privadas.</strong> Puedes protegerlas para que solo tú las leas.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(40px, 6vw, 80px);
+    align-items: center;
+  }
+
+  .stack {
+    position: relative;
+    display: grid;
+    gap: 16px;
+  }
+
+  .letter {
+    padding: 22px 24px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .letter.l1 {
+    margin-left: 12%;
+  }
+
+  .letter.l2 {
+    margin-left: 4%;
+    margin-right: 8%;
+  }
+
+  .letter header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .to {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .state {
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .s-idea {
+    background: rgb(214 140 80 / 0.16);
+    color: #a3561c;
+  }
+
+  .s-borrador {
+    background: rgb(110 98 200 / 0.14);
+    color: #5547b0;
+  }
+
+  .s-lista {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .s-idea {
+      color: #f0b27f;
+    }
+    .s-borrador {
+      color: #b3a9f5;
+    }
+  }
+
+  .motive {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--text);
+  }
+
+  .when {
+    margin-top: 8px;
+    font-size: var(--fs-small);
+    color: var(--text-3);
+  }
+
+  .lock {
+    width: 14px;
+    height: 14px;
+    margin-right: 6px;
+    vertical-align: -2px;
+  }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: paso;
+  }
+
+  .flow li {
+    position: relative;
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    font-size: 0.9rem;
+    color: var(--text-2);
+  }
+
+  .flow li:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translate(50%, -50%);
+    color: var(--text-3);
+    font-size: 0.75rem;
+  }
+
+  .flow li:last-child {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .flow {
+    column-gap: 22px;
+  }
+
+  .details {
+    display: grid;
+    gap: 12px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-2);
+  }
+
+  .details strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .stack {
+      order: 2;
+    }
+  }
+</style>

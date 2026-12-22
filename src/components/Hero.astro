@@ -1,0 +1,338 @@
+---
+const prioridades = [
+  { texto: 'Llamar al dentista', hecha: true },
+  { texto: 'Terminar el informe', hecha: false },
+  { texto: 'Escribirle a mamá', hecha: false },
+];
+
+const bloques = [
+  { hora: '8:00', texto: 'Caminar', tono: 'a' },
+  { hora: '9:30', texto: 'Trabajo profundo', tono: 'b' },
+  { hora: '13:00', texto: 'Almuerzo y pausa', tono: 'c' },
+];
+---
+
+<section class="hero" id="top">
+  <div class="container grid">
+    <div class="copy">
+      <span class="pill glass">En diseño · Android, iPhone y web</span>
+      <h1>Tu día, en un solo lugar tranquilo.</h1>
+      <p class="lead">
+        Las tareas, las ideas y los pagos viven en tu cabeza, en WhatsApp y en el banco. Bitácora los
+        junta y te dice qué hacer hoy y cómo va tu semana, incluido el dinero.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#funciones">Ver cómo funciona</a>
+        <a class="btn btn-glass" href="https://github.com/mauriciomartinez0/bitacora">Seguir el proyecto</a>
+      </div>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="phone glass">
+        <div class="phone-top">
+          <span class="day">Martes</span>
+          <span class="date">Hoy</span>
+        </div>
+
+        <div class="card glass">
+          <p class="card-title">Tus 3 prioridades</p>
+          <ul class="prio">
+            {
+              prioridades.map((p) => (
+                <li class={p.hecha ? 'done' : ''}>
+                  <span class="check" />
+                  {p.texto}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="card glass">
+          <p class="card-title">Bloques</p>
+          <ul class="blocks">
+            {
+              bloques.map((b) => (
+                <li>
+                  <span class="hour">{b.hora}</span>
+                  <span class={`block tone-${b.tono}`}>{b.texto}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="tabbar glass">
+          <span class="tab active">Hoy</span>
+          <span class="tab">Semana</span>
+          <span class="tab">Cartas</span>
+          <span class="plus">+</span>
+        </div>
+      </div>
+
+      <div class="float float-a glass">
+        <span class="dot" /> Racha de 12 días · 1 descanso disponible
+      </div>
+      <div class="float float-b glass">
+        Hoy puedes gastar <strong>$ •••</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(48px, 8vw, 110px) var(--section-y);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: clamp(40px, 6vw, 80px);
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    font-size: var(--fs-small);
+    color: var(--text-2);
+    box-shadow: none;
+  }
+
+  h1 {
+    margin-top: 22px;
+    font-size: var(--fs-display);
+    letter-spacing: -0.04em;
+  }
+
+  .lead {
+    margin-top: 22px;
+    font-size: var(--fs-lead);
+    color: var(--text-2);
+    max-width: 46ch;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  /* Maqueta del teléfono */
+  .stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding-block: 24px;
+  }
+
+  .phone {
+    position: relative;
+    width: min(330px, 100%);
+    padding: 22px 16px 16px;
+    border-radius: 44px;
+    box-shadow: var(--shadow-lg);
+    display: grid;
+    gap: 12px;
+    animation: float 7s ease-in-out infinite;
+  }
+
+  .phone-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0 6px 4px;
+  }
+
+  .day {
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .date {
+    font-size: var(--fs-small);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .card {
+    padding: 14px 16px;
+    border-radius: 22px;
+    box-shadow: none;
+  }
+
+  .card-title {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-3);
+    margin-bottom: 8px;
+  }
+
+  .prio,
+  .blocks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .prio li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.925rem;
+  }
+
+  .check {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--text-3);
+    flex: none;
+  }
+
+  .done {
+    color: var(--text-3);
+    text-decoration: line-through;
+  }
+
+  .done .check {
+    border-color: var(--accent);
+    background: var(--accent)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 12px no-repeat;
+  }
+
+  .blocks li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+  }
+
+  .hour {
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .block {
+    padding: 8px 12px;
+    border-radius: 12px;
+  }
+
+  .tone-a {
+    background: rgb(14 124 123 / 0.14);
+  }
+  .tone-b {
+    background: rgb(110 98 200 / 0.14);
+  }
+  .tone-c {
+    background: rgb(214 140 80 / 0.16);
+  }
+
+  .tabbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+    padding: 6px;
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow);
+  }
+
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: 8px 0;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    color: var(--text-2);
+  }
+
+  .tab.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .plus {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 1.25rem;
+  }
+
+  .float {
+    position: absolute;
+    padding: 10px 16px;
+    border-radius: 18px;
+    font-size: 0.85rem;
+    color: var(--text-2);
+    box-shadow: var(--shadow-lg);
+    white-space: nowrap;
+  }
+
+  .float strong {
+    color: var(--text);
+    letter-spacing: 0.1em;
+  }
+
+  .float-a {
+    top: -2%;
+    left: -12%;
+    animation: float 8s ease-in-out -2s infinite;
+  }
+
+  .float-b {
+    bottom: 24%;
+    right: -10%;
+    animation: float 9s ease-in-out -4s infinite;
+  }
+
+  .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .float-a {
+      left: 0;
+    }
+    .float-b {
+      right: 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .float {
+      display: none;
+    }
+  }
+</style>
