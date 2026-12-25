@@ -2,31 +2,40 @@
 const fases = [
   {
     nombre: 'MVP',
-    estado: 'En diseño',
-    actual: true,
+    estado: 'Listo',
     items: [
       'Captura rápida y 3 prioridades',
-      'Vista del día y de la semana',
-      'Hábitos con racha',
-      'Cartas',
+      'Día, semana y mes',
+      'Hábitos con racha y cartas',
+      'Gimnasio, finanzas y wishlist',
+      'Proyectos, sueños y metas',
+      'Cuenta y sincronización',
       'Exportar e importar datos',
     ],
   },
   {
     nombre: 'v1',
-    estado: 'Después',
+    estado: 'En curso',
+    actual: true,
     items: [
-      'Cuenta y sincronización entre dispositivos',
-      'Vista del mes y metas con submetas',
+      'App web instalable en el celular',
       'Revisión semanal guiada',
+      'Recordatorios',
       'Diario con estado de ánimo',
-      'Modo enfoque y recordatorios',
+      'Modo enfoque',
+      'Cartas protegidas',
     ],
   },
   {
     nombre: 'v2',
     estado: 'Más adelante',
-    items: ['Conexión con Pulso', 'Estadísticas', 'Widgets', 'Importar calendarios'],
+    items: [
+      'Finanzas compartidas con Pulso',
+      'Google Calendar y Trello',
+      'Entrenamientos de RepCounter',
+      'Estadísticas',
+      'Widgets',
+    ],
   },
 ];
 
@@ -38,8 +47,8 @@ const plataformas = ['Android', 'iPhone', 'Web'];
     <span class="eyebrow">Hoja de ruta</span>
     <h2 class="section-title">Paso a paso, sin apuro.</h2>
     <p class="section-lead">
-      Bitácora está en diseño. Primero llega una versión que funciona sin conexión en Android, iPhone
-      y la web; después, la cuenta y la sincronización.
+      La primera versión ya funciona en la web, con cuenta y sincronización opcionales. Ahora está en
+      prueba en el día a día, y lo siguiente es llevarla al celular.
     </p>
 
     <ol class="fases">
