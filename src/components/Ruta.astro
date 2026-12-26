@@ -17,10 +17,8 @@ const fases = [
     nombre: 'v1',
     estado: 'En curso',
     actual: true,
+    hechos: ['App web instalable en el celular', 'Revisión semanal guiada', 'Recordatorios'],
     items: [
-      'App web instalable en el celular',
-      'Revisión semanal guiada',
-      'Recordatorios',
       'Diario con estado de ánimo',
       'Modo enfoque',
       'Cartas protegidas',
@@ -47,8 +45,8 @@ const plataformas = ['Android', 'iPhone', 'Web'];
     <span class="eyebrow">Hoja de ruta</span>
     <h2 class="section-title">Paso a paso, sin apuro.</h2>
     <p class="section-lead">
-      La primera versión ya funciona en la web, con cuenta y sincronización opcionales. Ahora está en
-      prueba en el día a día, y lo siguiente es llevarla al celular.
+      La primera versión ya funciona en la web y se puede instalar en el celular, con cuenta,
+      sincronización y recordatorios opcionales. Ahora está en prueba en el día a día.
     </p>
 
     <ol class="fases">
@@ -60,6 +58,7 @@ const plataformas = ['Android', 'iPhone', 'Web'];
               <span class="estado">{f.estado}</span>
             </header>
             <ul>
+              {f.hechos?.map((i) => <li class="hecho">{i}<span class="marca">Listo</span></li>)}
               {f.items.map((i) => <li>{i}</li>)}
             </ul>
           </li>
@@ -133,6 +132,20 @@ const plataformas = ['Android', 'iPhone', 'Web'];
   .fase ul li {
     padding-top: 10px;
     border-top: 1px solid var(--line);
+  }
+
+  .hecho {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .marca {
+    flex: none;
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 500;
   }
 
   .plataformas {
